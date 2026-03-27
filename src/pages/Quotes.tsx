@@ -2,7 +2,7 @@ import React, { useState, useRef, useMemo } from 'react';
 import { useStore } from '../store';
 import { QuoteItem, Quote } from '../types';
 import { useNavigate } from 'react-router-dom';
-import { Upload, Plus, Trash2, Save, FileSpreadsheet, CheckCircle, Clock, XCircle, FileText, Download, Eye, Send, Printer, Wrench, Share2 } from 'lucide-react';
+import { Upload, Plus, Trash2, Save, FileSpreadsheet, CheckCircle, Clock, XCircle, FileText, Download, Eye, Send, Printer, Wrench, Share2, ShieldCheck } from 'lucide-react';
 import { BackButton } from '../components/BackButton';
 import { motion, AnimatePresence } from 'framer-motion';
 import Papa from 'papaparse';
@@ -780,100 +780,123 @@ export default function Quotes() {
         <div style={{ position: 'absolute', top: '-9999px', left: '-9999px' }}>
           <div 
             ref={printRef}
-            ref-name="printRef"
-            className="bg-white w-[800px] text-zinc-900 font-sans pdf-content"
-            style={{ padding: '40px', margin: '0' }}
+            className="bg-white w-[800px] text-zinc-900 font-sans pdf-content relative overflow-hidden"
+            style={{ padding: '64px', margin: '0', color: '#18181b' }}
           >
-            {/* Header */}
-            <div className="border-b-4 border-zinc-900 flex justify-between items-end pb-8 mb-8">
-              <div className="space-y-4">
+            {/* Modern Background Accents */}
+            <div className="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+            <div className="absolute top-0 right-0 w-1/3 h-48 bg-blue-50/50 -skew-x-12 transform translate-x-16 -translate-y-8"></div>
+
+            {/* Subtle Watermark */}
+            <div className="absolute inset-0 pointer-events-none opacity-[0.02] flex items-center justify-center overflow-hidden">
+              <div className="transform -rotate-12 text-[180px] font-black whitespace-nowrap select-none uppercase tracking-tighter">
+                {companyData?.name || 'IA COMPANY'}
+              </div>
+            </div>
+
+            {/* Modern Header */}
+            <div className="relative z-10 mb-12 flex justify-between items-start">
+              <div className="flex flex-col gap-6">
                 {companyLogo ? (
-                  <img 
-                    src={companyLogo} 
-                    alt="Logo" 
-                    style={{ height: '70px', width: 'auto', maxWidth: '300px', objectFit: 'contain' }} 
-                  />
+                  <div className="bg-white rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/10 border border-zinc-100 p-4" style={{ width: '128px', height: '128px' }}>
+                    <img 
+                      src={companyLogo} 
+                      alt="Logo" 
+                      className="object-contain" 
+                      style={{ maxWidth: '100%', maxHeight: '100%' }}
+                      referrerPolicy="no-referrer" 
+                    />
+                  </div>
                 ) : (
-                  <div className="flex items-center gap-3">
-                    <div className="w-14 h-14 bg-zinc-900 flex items-center justify-center rounded-xl">
-                      <Wrench className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-3xl font-black tracking-tighter leading-none">IA COMPANY</span>
-                      <span className="text-3xl font-light tracking-widest text-red-600 leading-none uppercase">TEC</span>
-                    </div>
+                  <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20" style={{ width: '96px', height: '96px' }}>
+                    <FileText style={{ width: '48px', height: '48px' }} />
                   </div>
                 )}
-                <div className="text-[12px] font-bold uppercase tracking-widest text-zinc-500">
-                  <p>{companyData?.name || 'CONDFY.IA'}</p>
-                  <p>CNPJ: {companyData?.document || '---'}</p>
+                
+                <div>
+                  <h1 className="text-4xl font-black text-zinc-900 tracking-tight leading-none mb-3 uppercase">
+                    Proposta Comercial
+                  </h1>
+                  <div className="flex items-center gap-3">
+                    <span className="h-1 w-12 bg-blue-600 rounded-full"></span>
+                    <p className="text-xs font-black text-blue-600 uppercase tracking-[0.2em]">
+                      {companyData?.name || 'IA COMPANY'}
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="text-right">
-                <h1 className="text-6xl font-black tracking-tighter uppercase leading-none text-zinc-900 mb-2">PROPOSTA</h1>
-                <div className="text-[12px] font-bold uppercase tracking-widest text-zinc-400">
-                  <span>REF: #{quoteToPrint.id.substring(0, 8).toUpperCase()}</span>
-                  <span className="mx-3">|</span>
-                  <span>{safeFormatDate(quoteToPrint.date)}</span>
+
+              <div className="text-right flex flex-col items-end gap-4 pt-4">
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Referência</p>
+                  <p className="text-sm font-bold text-zinc-900 tabular-nums">#{quoteToPrint.id.substring(0, 8).toUpperCase()}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Data de Emissão</p>
+                  <p className="text-sm font-bold text-zinc-900">{safeFormatDate(quoteToPrint.date, { day: '2-digit', month: 'long', year: 'numeric' })}</p>
                 </div>
               </div>
             </div>
 
-            {/* Client Info */}
-            <div className="mb-10">
-              <div className="bg-zinc-50 p-10 rounded-3xl border border-zinc-100 grid grid-cols-12 gap-8">
-                <div className="col-span-8">
-                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-red-600 mb-3">Cliente / Destinatário</p>
-                  <h2 className="text-4xl font-black text-zinc-900 tracking-tight mb-6">
-                    {clients.find(c => c.id === quoteToPrint.clientId)?.name}
-                  </h2>
-                  <div className="grid grid-cols-1 gap-3 text-[12px] font-bold text-zinc-500 uppercase tracking-wider">
-                    <p><span className="text-zinc-300 mr-2">DOC:</span> {clients.find(c => c.id === quoteToPrint.clientId)?.document || '---'}</p>
-                    <p><span className="text-zinc-300 mr-2">TEL:</span> {clients.find(c => c.id === quoteToPrint.clientId)?.phone}</p>
-                    <p><span className="text-zinc-300 mr-2">END:</span> {clients.find(c => c.id === quoteToPrint.clientId)?.address}</p>
-                  </div>
+            {/* Info Bar */}
+            <div className="relative z-10 grid grid-cols-3 gap-8 mb-12 py-8 border-y border-zinc-100">
+              <div className="space-y-2">
+                <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Empresa Emissora</p>
+                <div className="text-xs font-bold text-zinc-700 leading-relaxed">
+                  <p className="text-zinc-900 font-black">{companyData?.name || 'IA COMPANY'}</p>
+                  <p>{companyData?.document && `CNPJ: ${companyData.document}`}</p>
+                  <p>{companyData?.phone}</p>
                 </div>
-                <div className="col-span-4 flex flex-col justify-center text-right border-l-2 border-zinc-200 pl-10">
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-zinc-300 tracking-widest mb-1">Validade</p>
-                      <p className="text-lg font-black text-zinc-900">15 DIAS</p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-zinc-300 tracking-widest mb-1">Pagamento</p>
-                      <p className="text-lg font-black text-zinc-900">FATURADO</p>
-                    </div>
-                  </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Cliente / Destinatário</p>
+                <div className="text-xs font-bold text-zinc-700 leading-relaxed">
+                  <p className="text-zinc-900 font-black">{clients.find(c => c.id === quoteToPrint.clientId)?.name}</p>
+                  <p>{clients.find(c => c.id === quoteToPrint.clientId)?.document && `Doc: ${clients.find(c => c.id === quoteToPrint.clientId)?.document}`}</p>
+                  <p className="truncate">{clients.find(c => c.id === quoteToPrint.clientId)?.address}</p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Condições</p>
+                <div className="text-xs font-bold text-zinc-700 leading-relaxed">
+                  <p><span className="text-zinc-400">Validade:</span> 15 Dias</p>
+                  <p><span className="text-zinc-400">Pagamento:</span> Faturado</p>
                 </div>
               </div>
             </div>
 
             {/* Items Table */}
-            <div className="mb-10">
-              <table className="w-full">
+            <div className="relative z-10 mb-12">
+              <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="text-[11px] font-black uppercase tracking-widest text-zinc-400 border-b-2 border-zinc-900">
-                    <th className="py-5 text-left">Item / Descrição</th>
-                    <th className="py-5 text-center w-24">Qtd</th>
-                    <th className="py-5 text-right w-36">Unitário</th>
-                    <th className="py-5 text-right w-36">Total</th>
+                  <tr className="border-b-2 border-zinc-900">
+                    <th className="py-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest">Descrição do Serviço / Produto</th>
+                    <th className="py-4 px-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest text-center">Qtd</th>
+                    <th className="py-4 px-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest text-right">Unitário</th>
+                    <th className="py-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest text-right">Total</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-100">
                   {quoteToPrint.items.map((item, idx) => (
                     <tr key={item.id} className="break-inside-avoid">
-                      <td className="py-8 pr-8">
-                        <div className="flex gap-5">
-                          <span className="text-[12px] font-black text-zinc-200 mt-1">{(idx + 1).toString().padStart(2, '0')}</span>
-                          <p className="text-lg font-bold text-zinc-800 leading-tight tracking-tight">{item.description}</p>
+                      <td className="py-6 pr-4">
+                        <div className="flex gap-4">
+                          <span className="text-[10px] font-black text-zinc-200 mt-1">{(idx + 1).toString().padStart(2, '0')}</span>
+                          <p className="text-sm font-bold text-zinc-900 leading-tight">{item.description}</p>
                         </div>
                       </td>
-                      <td className="py-8 text-center text-lg font-mono text-zinc-500">{item.quantity}</td>
-                      <td className="py-8 text-right text-lg font-mono text-zinc-500">
-                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.unitPrice)}
+                      <td className="py-6 px-4 text-center">
+                        <p className="text-sm font-bold text-zinc-700 tabular-nums">{item.quantity}</p>
                       </td>
-                      <td className="py-8 text-right text-xl font-black text-zinc-900 font-mono tracking-tighter">
-                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.total)}
+                      <td className="py-6 px-4 text-right">
+                        <p className="text-sm font-bold text-zinc-700 tabular-nums">
+                          {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.unitPrice)}
+                        </p>
+                      </td>
+                      <td className="py-6 text-right">
+                        <p className="text-sm font-black text-zinc-900 tabular-nums">
+                          {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.total)}
+                        </p>
                       </td>
                     </tr>
                   ))}
@@ -881,59 +904,77 @@ export default function Quotes() {
               </table>
             </div>
 
-            {/* Totals and Signatures */}
-            <div className="break-inside-avoid no-break">
-              <div className="border-t-4 border-zinc-900 pt-10 flex justify-between items-start mb-12">
-                <div className="max-w-sm">
-                  <p className="text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-3">Notas e Condições</p>
-                  <p className="text-[12px] text-zinc-500 leading-relaxed italic">
-                    Este orçamento contempla apenas os itens listados acima. Qualquer serviço extra será cobrado separadamente mediante aprovação prévia.
+            {/* Summary */}
+            <div className="relative z-10 flex justify-end mb-16 break-inside-avoid">
+              <div className="w-72 space-y-4">
+                <div className="flex justify-between items-center text-zinc-400">
+                  <p className="text-[10px] font-black uppercase tracking-widest">Subtotal Bruto</p>
+                  <p className="text-sm font-bold tabular-nums">
+                    {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(quoteToPrint.totalValue)}
                   </p>
                 </div>
-                <div className="text-right space-y-3">
-                  <div className="flex justify-end gap-10 text-sm font-bold text-zinc-400">
-                    <span>SUBTOTAL</span>
-                    <span>{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(quoteToPrint.totalValue)}</span>
-                  </div>
-                  <div className="flex justify-end gap-10 pt-6 border-t-2 border-zinc-100">
-                    <span className="text-[12px] font-black uppercase tracking-[0.4em] text-red-600 self-center">Investimento Total</span>
-                    <span className="text-5xl font-black tracking-tighter text-zinc-900">
-                      {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(quoteToPrint.totalValue)}
-                    </span>
-                  </div>
+                <div className="h-px bg-zinc-100"></div>
+                <div className="flex justify-between items-center">
+                  <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Investimento Total</p>
+                  <p className="text-3xl font-black text-zinc-900 tabular-nums tracking-tighter">
+                    {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(quoteToPrint.totalValue)}
+                  </p>
                 </div>
               </div>
+            </div>
 
-              <div className="break-inside-avoid">
-                <div className="grid grid-cols-2 gap-24 mt-16 pb-8">
-                  <div className="text-center">
-                    <div className="h-20 flex items-end justify-center mb-3">
-                      {companySignature && (
+            {/* Terms & Conditions */}
+            <div className="relative z-10 mb-24 bg-zinc-50 p-8 rounded-3xl border border-zinc-100 break-inside-avoid">
+              <h3 className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-4">Observações e Condições Gerais</h3>
+              <p className="text-[11px] text-zinc-600 leading-relaxed italic">
+                Este orçamento contempla apenas os itens listados acima. Qualquer serviço extra será cobrado separadamente mediante aprovação prévia. Validade da proposta: 15 dias. O prazo de execução será definido após a aprovação formal.
+              </p>
+            </div>
+
+            {/* Footer Signatures */}
+            <div className="relative z-10 mt-auto pt-12 border-t border-zinc-100 break-inside-avoid">
+              <div className="grid grid-cols-2 gap-16">
+                <div className="flex flex-col items-center gap-6">
+                  {companySignature ? (
+                    <div className="flex flex-col items-center gap-4">
+                      <div className="relative">
                         <img 
                           src={companySignature} 
                           alt="Assinatura" 
-                          style={{ maxHeight: '80px', maxWidth: '100%', objectFit: 'contain' }} 
+                          className="h-20 object-contain grayscale brightness-90 contrast-125" 
                           referrerPolicy="no-referrer"
                         />
-                      )}
+                        <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1 rounded-full shadow-lg">
+                          <ShieldCheck className="w-4 h-4" />
+                        </div>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-sm font-bold text-zinc-900">{companyData?.name || 'Sua Empresa'}</p>
+                        <p className="text-[10px] text-zinc-400 font-black uppercase tracking-widest mt-1">Responsável Técnico</p>
+                      </div>
                     </div>
-                    <div className="border-t-2 border-zinc-200 pt-3">
-                      <p className="text-[12px] font-black uppercase tracking-widest text-zinc-900">{companyData?.name || 'CONDFY.IA'}</p>
-                      <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Responsável Técnico</p>
+                  ) : (
+                    <div className="flex flex-col items-center w-full">
+                      <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                      <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Assinatura do Emissor</p>
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="h-20 mb-3"></div>
-                    <div className="border-t-2 border-zinc-200 pt-3">
-                      <p className="text-[12px] font-black uppercase tracking-widest text-zinc-900">Cliente</p>
-                      <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Assinatura e Data</p>
-                    </div>
-                  </div>
+                  )}
                 </div>
-                {/* Spacer to prevent cutting off at the bottom of the page */}
-                <div style={{ height: '40px', color: 'transparent', overflow: 'hidden' }}>.</div>
+
+                <div className="flex flex-col items-center justify-end">
+                  <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Aceite do Cliente</p>
+                </div>
+              </div>
+
+              <div className="mt-16 text-center">
+                <p className="text-[9px] text-zinc-300 font-black uppercase tracking-[0.3em]">Documento Gerado via Condfy.IA</p>
               </div>
             </div>
+            
+            {/* Decorative Bottom Bar */}
+            <div className="absolute bottom-0 left-0 w-full h-1 bg-zinc-100"></div>
+            <div className="absolute bottom-0 left-0 w-1/4 h-1 bg-blue-600"></div>
           </div>
         </div>
       )}

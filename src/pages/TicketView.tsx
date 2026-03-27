@@ -223,7 +223,7 @@ export default function TicketView() {
           <div className="flex items-start gap-6">
             <div className="flex flex-col items-center gap-2">
               {companyLogo ? (
-                <img src={companyLogo} alt="Logo" className="h-20 w-auto object-contain" />
+                <img src={companyLogo} alt="Logo" className="h-20 w-auto object-contain" referrerPolicy="no-referrer" />
               ) : (
                 <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white text-3xl font-black">A</div>
               )}

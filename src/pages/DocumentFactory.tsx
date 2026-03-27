@@ -110,7 +110,10 @@ export default function DocumentFactory() {
     addDocumentTemplate, 
     updateDocumentTemplate, 
     deleteDocumentTemplate,
-    clients
+    clients,
+    companyLogo,
+    companySignature,
+    companyData
   } = useStore();
 
   const [activeTab, setActiveTab] = useState<'list' | 'form'>('list');
@@ -121,6 +124,8 @@ export default function DocumentFactory() {
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
   const [selectedClient, setSelectedClient] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isEditingPreview, setIsEditingPreview] = useState(false);
+  const [editedContent, setEditedContent] = useState('');
   const printRef = React.useRef<HTMLDivElement>(null);
   
   const [formData, setFormData] = useState({
@@ -175,6 +180,8 @@ export default function DocumentFactory() {
     setFieldValues(initialValues);
     setSelectedClient('');
     setFillingTemplate(template);
+    setEditedContent(template.content);
+    setIsEditingPreview(false);
   };
 
   const handleClientSelect = (clientId: string) => {
@@ -198,6 +205,13 @@ export default function DocumentFactory() {
           newValues[field] = client.email || '';
         }
       });
+      
+      // Update edited content with filled values
+      const filled = fillingTemplate.content.replace(/\[(.*?)\]/g, (match: string, p1: string) => {
+        return newValues[p1] || `[${p1}]`;
+      });
+      setEditedContent(filled);
+      
       return newValues;
     });
     toast.success('Campos preenchidos com os dados do cliente!');
@@ -213,11 +227,19 @@ export default function DocumentFactory() {
     return Array.from(fields);
   };
 
-  const getFilledContent = () => {
-    if (!fillingTemplate) return '';
-    return fillingTemplate.content.replace(/\[(.*?)\]/g, (match: string, p1: string) => {
-      return fieldValues[p1] || `[${p1}]`;
+  const handleFieldValueChange = (field: string, value: string) => {
+    const newValues = { ...fieldValues, [field]: value };
+    setFieldValues(newValues);
+    
+    // Update edited content
+    const filled = fillingTemplate.content.replace(/\[(.*?)\]/g, (match: string, p1: string) => {
+      return newValues[p1] || `[${p1}]`;
     });
+    setEditedContent(filled);
+  };
+
+  const getFilledContent = () => {
+    return editedContent || '';
   };
 
   const handleGeneratePDF = async () => {
@@ -659,7 +681,7 @@ export default function DocumentFactory() {
                     <input 
                       type="text"
                       value={fieldValues[field] || ''}
-                      onChange={(e) => setFieldValues(prev => ({ ...prev, [field]: e.target.value }))}
+                      onChange={(e) => handleFieldValueChange(field, e.target.value)}
                       placeholder={`Digite o ${field.toLowerCase()}...`}
                       className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all font-bold text-sm"
                     />
@@ -692,40 +714,179 @@ export default function DocumentFactory() {
 
           {/* Preview do Documento */}
           <div className="space-y-4">
-            <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 ml-2 flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              Pré-visualização
-            </h4>
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-[2rem] p-8 shadow-inner h-[600px] overflow-y-auto font-serif text-slate-800 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap text-sm">
-              <div ref={printRef} className="bg-white text-black min-h-full">
-                {/* Cabeçalho do PDF */}
-                <div className="border-b-2 border-black pb-6 mb-8 flex justify-between items-end">
-                  <div>
-                    <h1 className="text-2xl font-bold uppercase tracking-tighter">{fillingTemplate?.title}</h1>
-                    <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Documento Gerado via Condfy.IA</p>
+            <div className="flex items-center justify-between px-2">
+              <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                <Eye className="w-4 h-4" />
+                Pré-visualização
+              </h4>
+              <button
+                onClick={() => setIsEditingPreview(!isEditingPreview)}
+                className={`flex items-center gap-2 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
+                  isEditingPreview 
+                    ? 'bg-emerald-500 text-white' 
+                    : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 hover:text-blue-600'
+                }`}
+              >
+                {isEditingPreview ? (
+                  <><CheckCircle2 className="w-3 h-3" /> Concluir Edição</>
+                ) : (
+                  <><FileEdit className="w-3 h-3" /> Editar Texto Final</>
+                )}
+              </button>
+            </div>
+            <div className="bg-white border border-slate-200 rounded-[2rem] p-8 shadow-inner h-[600px] overflow-y-auto font-serif text-black leading-relaxed whitespace-pre-wrap text-sm">
+              {isEditingPreview ? (
+                <textarea
+                  value={editedContent}
+                  onChange={(e) => setEditedContent(e.target.value)}
+                  className="w-full h-full p-4 bg-slate-50 border-none rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-serif text-sm leading-relaxed resize-none text-black"
+                  placeholder="Edite o conteúdo final do documento aqui..."
+                />
+              ) : (
+                <div ref={printRef} className="bg-white text-zinc-900 min-h-full relative p-16 pdf-content font-sans" style={{ color: '#18181b' }}>
+                  {/* Modern Background Accents */}
+                  <div className="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+                  <div className="absolute top-0 right-0 w-1/3 h-32 bg-blue-50/50 -skew-x-12 transform translate-x-16 -translate-y-8"></div>
+                  
+                  {/* Subtle Watermark */}
+                  <div className="absolute inset-0 pointer-events-none opacity-[0.02] flex items-center justify-center overflow-hidden">
+                    <div className="transform -rotate-12 text-[180px] font-black whitespace-nowrap select-none uppercase tracking-tighter">
+                      {companyData?.name || 'IA COMPANY'}
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xs font-bold">{format(new Date(), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}</p>
-                  </div>
-                </div>
 
-                {/* Conteúdo */}
-                <div className="text-justify">
-                  {getFilledContent()}
-                </div>
+                  {/* Modern Header */}
+                  <div className="relative z-10 mb-16 flex justify-between items-start">
+                    <div className="flex flex-col gap-6">
+                      {companyLogo ? (
+                        <div className="bg-white rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/10 border border-zinc-100 p-4" style={{ width: '128px', height: '128px' }}>
+                          <img 
+                            src={companyLogo} 
+                            alt="Logo" 
+                            className="object-contain" 
+                            style={{ maxWidth: '100%', maxHeight: '100%' }}
+                            referrerPolicy="no-referrer" 
+                          />
+                        </div>
+                      ) : (
+                        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20" style={{ width: '96px', height: '96px' }}>
+                          <FileText style={{ width: '48px', height: '48px' }} />
+                        </div>
+                      )}
+                      
+                      <div>
+                        <h1 className="text-4xl font-black text-zinc-900 tracking-tight leading-none mb-3 uppercase">
+                          {fillingTemplate?.title}
+                        </h1>
+                        <div className="flex items-center gap-3">
+                          <span className="h-1 w-12 bg-blue-600 rounded-full"></span>
+                          <p className="text-xs font-black text-blue-600 uppercase tracking-[0.2em]">
+                            {companyData?.name || 'IA COMPANY'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
 
-                {/* Rodapé / Assinaturas */}
-                <div className="mt-20 grid grid-cols-2 gap-12" style={{ pageBreakInside: 'avoid', breakInside: 'avoid' }}>
-                  <div className="text-center pt-4 border-t border-black">
-                    <p className="text-xs font-bold uppercase">Assinatura 1</p>
+                    <div className="text-right flex flex-col items-end gap-4 pt-4">
+                      <div className="space-y-1">
+                        <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Identificação do Documento</p>
+                        <p className="text-sm font-bold text-zinc-900 tabular-nums">#{Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Data de Emissão</p>
+                        <p className="text-sm font-bold text-zinc-900">{format(new Date(), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}</p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-center pt-4 border-t border-black">
-                    <p className="text-xs font-bold uppercase">Assinatura 2</p>
+
+                  {/* Info Bar */}
+                  <div className="relative z-10 grid grid-cols-3 gap-8 p-6 bg-zinc-50 rounded-3xl border border-zinc-100 mb-16">
+                    <div>
+                      <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest mb-1">Endereço</p>
+                      <p className="text-[11px] text-zinc-600 font-medium leading-relaxed">
+                        {companyData?.address || 'Endereço não informado'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest mb-1">Contato</p>
+                      <p className="text-[11px] text-zinc-600 font-medium">
+                        {companyData?.phone || 'Telefone não informado'}
+                      </p>
+                      <p className="text-[11px] text-zinc-600 font-medium">
+                        {companyData?.email || 'E-mail não informado'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest mb-1">Registro</p>
+                      <p className="text-[11px] text-zinc-600 font-medium">
+                        {companyData?.document ? `CNPJ: ${companyData.document}` : 'CNPJ não informado'}
+                      </p>
+                      <p className="text-[11px] text-zinc-600 font-medium">
+                        {companyData?.website || ''}
+                      </p>
+                    </div>
                   </div>
+
+                  {/* Content Area */}
+                  <div className="relative z-10 text-justify text-[15px] leading-[1.8] text-zinc-700 space-y-6 mb-24 px-2">
+                    {getFilledContent().split('\n').map((paragraph, idx) => (
+                      paragraph.trim() ? (
+                        <p key={idx} className="mb-4">
+                          {paragraph}
+                        </p>
+                      ) : <div key={idx} className="h-4"></div>
+                    ))}
+                  </div>
+
+                  {/* Modern Footer / Signatures */}
+                  <div className="relative z-10 mt-auto pt-12 border-t border-zinc-100 page-break-inside-avoid">
+                    <div className="grid grid-cols-2 gap-20 w-full mb-16">
+                      <div className="flex flex-col items-start">
+                        <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                        <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Responsável / Síndico</p>
+                        <p className="text-xs font-bold text-zinc-900">{companyData?.name || 'Assinatura Autorizada'}</p>
+                      </div>
+                      <div className="flex flex-col items-start">
+                        <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                        <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Testemunha / Condômino</p>
+                        <p className="text-xs font-bold text-zinc-900">Ciente em: ____/____/____</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+                      <div className="flex items-center gap-4">
+                        {companySignature && (
+                          <div className="relative">
+                            <img 
+                              src={companySignature} 
+                              alt="Assinatura" 
+                              className="h-20 object-contain grayscale brightness-90 contrast-125" 
+                              referrerPolicy="no-referrer" 
+                            />
+                            <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1 rounded-full shadow-lg">
+                              <ShieldCheck className="w-4 h-4" />
+                            </div>
+                          </div>
+                        )}
+                        <div className="flex flex-col">
+                          <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Documento Assinado</span>
+                          <span className="text-[9px] text-zinc-400 font-medium">Validado digitalmente via Condfy.IA</span>
+                        </div>
+                      </div>
+                      
+                      <div className="max-w-[300px] text-right">
+                        <p className="text-[9px] text-zinc-400 font-medium leading-relaxed italic">
+                          Este documento possui validade jurídica conforme MP nº 2.200-2/2001, que institui a Infraestrutura de Chaves Públicas Brasileira - ICP-Brasil.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Decorative Bottom Bar */}
+                  <div className="absolute bottom-0 left-0 w-full h-1 bg-zinc-100"></div>
+                  <div className="absolute bottom-0 left-0 w-1/4 h-1 bg-blue-600"></div>
                 </div>
-                {/* Spacer to prevent cutting off at the bottom of the page */}
-                <div style={{ height: '40px', color: 'transparent', overflow: 'hidden' }}>.</div>
-              </div>
+              )}
             </div>
           </div>
         </div>

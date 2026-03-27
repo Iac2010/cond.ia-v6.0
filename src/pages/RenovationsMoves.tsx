@@ -572,42 +572,42 @@ export default function RenovationsMoves() {
           {activeTab === 'RENOVATIONS' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Morador / Unidade</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Morador / Unidade</label>
                 <select
                   value={newRenovation.clientId}
                   onChange={(e) => setNewRenovation({ ...newRenovation, clientId: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                 >
-                  <option value="" className="bg-zinc-900">Selecione um morador</option>
-                  {clients.map(c => <option key={c.id} value={c.id} className="bg-zinc-900">{c.name} - Apto {c.unit}</option>)}
+                  <option value="" className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">Selecione um morador</option>
+                  {clients.map(c => <option key={c.id} value={c.id} className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">{c.name} - Apto {c.unit}</option>)}
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Título da Obra</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Título da Obra</label>
                 <input
                   type="text"
                   value={newRenovation.title}
                   onChange={(e) => setNewRenovation({ ...newRenovation, title: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                   placeholder="Ex: Reforma da Cozinha"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Data Início</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Data Início</label>
                 <input
                   type="date"
                   value={newRenovation.startDate}
                   onChange={(e) => setNewRenovation({ ...newRenovation, startDate: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Responsável Técnico (ART)</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Responsável Técnico (ART)</label>
                 <input
                   type="text"
                   value={newRenovation.technicianName}
                   onChange={(e) => setNewRenovation({ ...newRenovation, technicianName: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                   placeholder="Nome do Engenheiro/Arquiteto"
                 />
               </div>
@@ -615,40 +615,40 @@ export default function RenovationsMoves() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Morador / Unidade</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Morador / Unidade</label>
                 <select
                   value={newMove.clientId}
                   onChange={(e) => setNewMove({ ...newMove, clientId: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                 >
-                  <option value="" className="bg-zinc-900">Selecione um morador</option>
-                  {clients.map(c => <option key={c.id} value={c.id} className="bg-zinc-900">{c.name} - Apto {c.unit}</option>)}
+                  <option value="" className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">Selecione um morador</option>
+                  {clients.map(c => <option key={c.id} value={c.id} className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">{c.name} - Apto {c.unit}</option>)}
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Tipo</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Tipo</label>
                 <select
                   value={newMove.type}
                   onChange={(e) => setNewMove({ ...newMove, type: e.target.value as 'IN' | 'OUT' })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                 >
-                  <option value="IN" className="bg-zinc-900">Entrada (Move-in)</option>
-                  <option value="OUT" className="bg-zinc-900">Saída (Move-out)</option>
+                  <option value="IN" className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">Entrada (Move-in)</option>
+                  <option value="OUT" className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">Saída (Move-out)</option>
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white/50 uppercase tracking-widest">Data da Mudança</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-white/50 uppercase tracking-widest">Data da Mudança</label>
                 <input
                   type="date"
                   value={newMove.date}
                   onChange={(e) => setNewMove({ ...newMove, date: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-white outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
             </div>
           )}
           <div className="flex justify-end gap-3 pt-4">
-            <button onClick={() => setIsAdding(false)} className="px-6 py-2 text-white/40 hover:text-white transition-colors font-bold uppercase text-xs tracking-widest">Cancelar</button>
+            <button onClick={() => setIsAdding(false)} className="px-6 py-2 text-zinc-400 dark:text-white/40 hover:text-zinc-600 dark:hover:text-white transition-colors font-bold uppercase text-xs tracking-widest">Cancelar</button>
             <button onClick={activeTab === 'RENOVATIONS' ? handleAddRenovation : handleAddMove} className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl transition-all font-bold uppercase text-xs tracking-widest shadow-lg shadow-blue-500/20">Salvar Registro</button>
           </div>
         </div>

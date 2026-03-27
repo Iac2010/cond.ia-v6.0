@@ -250,7 +250,7 @@
   animation: scan 2s linear infinite;
 }
 
-/* Force HEX colors for PDF generation to avoid oklch/oklab errors */
+/* Global reset for Tailwind v4 variables that might cause oklch/oklab errors in html2canvas */
 .pdf-content, [ref-name="printRef"], [ref-name="receiptRef"], [ref-name="downloadRef"], [ref-name="bulkPrintRef"] {
   color-scheme: light !important;
   
@@ -267,18 +267,10 @@
   --tw-shadow: 0 0 #0000 !important;
   --tw-shadow-colored: 0 0 #0000 !important;
   
-  /* Force standard colors for common elements */
+  /* Force standard background for the container */
   background-color: #ffffff !important;
-  color: #000000 !important;
-  
-  /* Ensure all children use standard colors */
-  * {
-    border-color: #000000 !important;
-    color: inherit !important;
-  }
 }
 
-/* Global reset for Tailwind v4 variables that might cause oklch/oklab errors in html2canvas */
 :root {
   --tw-ring-color: rgba(0, 0, 0, 0);
   --tw-ring-offset-color: #ffffff;

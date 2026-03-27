@@ -349,44 +349,44 @@ export default function Residents() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Veículos</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Veículos</label>
               <input 
                 type="text" 
                 value={formData.vehicles}
                 onChange={e => setFormData({...formData, vehicles: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Placa, Modelo, Cor"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Pets</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Pets</label>
               <input 
                 type="text" 
                 value={formData.pets}
                 onChange={e => setFormData({...formData, pets: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Nome, Raça, Porte"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Endereço *</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Endereço *</label>
               <textarea 
                 required
                 value={formData.address}
                 onChange={e => setFormData({...formData, address: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none min-h-[80px] resize-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none min-h-[80px] resize-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Rua, Número, Bairro, Cidade"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Observações</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Observações</label>
               <textarea 
                 value={formData.notes}
                 onChange={e => setFormData({...formData, notes: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none min-h-[80px] resize-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none min-h-[80px] resize-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Informações adicionais..."
               />
             </div>
@@ -396,13 +396,13 @@ export default function Residents() {
             <button 
               type="button"
               onClick={closeModal}
-              className="px-6 py-3 text-white/60 hover:text-white transition-colors font-medium"
+              className="px-6 py-3 text-zinc-400 dark:text-white/60 hover:text-zinc-900 dark:hover:text-white transition-colors font-medium"
             >
               Cancelar
             </button>
             <button 
               type="submit"
-              className="bg-white/20 hover:bg-white/30 text-white px-10 py-3 rounded-xl font-bold backdrop-blur-md border border-white/20 transition-all active:scale-95"
+              className="bg-zinc-900 dark:bg-white/20 hover:bg-zinc-800 dark:hover:bg-white/30 text-white px-10 py-3 rounded-xl font-bold backdrop-blur-md border border-zinc-800 dark:border-white/20 transition-all active:scale-95"
             >
               SALVAR
             </button>
@@ -418,13 +418,13 @@ export default function Residents() {
         glass
       >
         <div className="space-y-6 p-2">
-          <p className="text-xl font-light text-white/70">
+          <p className="text-xl font-light text-zinc-600 dark:text-white/70">
             Tem certeza que deseja excluir este cliente? Esta ação não pode ser desfeita.
           </p>
           <div className="flex justify-end gap-3 pt-6">
             <button 
               onClick={() => setClientToDelete(null)}
-              className="px-6 py-3 text-white/60 hover:text-white transition-colors font-medium"
+              className="px-6 py-3 text-zinc-400 dark:text-white/60 hover:text-zinc-900 dark:hover:text-white transition-colors font-medium"
             >
               Cancelar
             </button>

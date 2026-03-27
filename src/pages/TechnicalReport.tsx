@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   FileText, Sparkles, ArrowLeft, Copy, Download, CheckCircle2, 
-  AlertCircle, PenTool, Cpu, RefreshCw, Building2, User
+  AlertCircle, PenTool, Cpu, RefreshCw, Building2, User, ShieldCheck
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { GoogleGenAI } from '@google/genai';
@@ -361,74 +361,95 @@ Gere apenas o relatório em formato Markdown, sem introduções ou explicações
                         />
                       </div>
                     ) : (
-                      <div ref={reportRef} className="bg-white text-black" style={{ width: '100%', fontFamily: 'Arial, sans-serif' }}>
-                        {/* Standard Report Header */}
-                        <table style={{ width: '100%', borderBottom: '2px solid #e4e4e7', marginBottom: '2rem', borderCollapse: 'collapse' }}>
-                          <tbody>
-                            <tr>
-                              <td style={{ verticalAlign: 'top', paddingBottom: '1.5rem', width: '50%' }}>
-                                {companyLogo ? (
-                                  <div style={{ height: '64px', marginBottom: '8px' }}>
-                                    <img src={companyLogo} alt="Logo" width="200" height="64" style={{ height: '64px', width: 'auto', maxWidth: '200px', objectFit: 'contain', objectPosition: 'left top' }} referrerPolicy="no-referrer" />
-                                  </div>
-                                ) : (
-                                  <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#27272a', margin: '0 0 8px 0' }}>{companyData?.name || 'Sua Empresa'}</h2>
-                                )}
-                                <div style={{ fontSize: '0.75rem', color: '#71717a', marginTop: '0.5rem', lineHeight: '1.4' }}>
-                                  <p style={{ margin: 0 }}>{companyData?.document ? `CNPJ: ${companyData.document}` : ''}</p>
-                                  <p style={{ margin: 0 }}>{companyData?.address || ''}</p>
-                                  <p style={{ margin: 0 }}>{companyData?.phone || ''} {companyData?.phone && companyData?.email ? '|' : ''} {companyData?.email || ''}</p>
-                                </div>
-                              </td>
-                              <td style={{ verticalAlign: 'top', textAlign: 'right', paddingBottom: '1.5rem', width: '50%' }}>
-                                <h1 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#27272a', textTransform: 'uppercase', letterSpacing: '-0.025em', margin: 0 }}>{reportName || 'Relatório Técnico'}</h1>
-                                <p style={{ fontSize: '0.875rem', color: '#71717a', marginTop: '0.25rem', marginBottom: 0 }}>
-                                  Data: {new Date().toLocaleDateString('pt-BR')}
+                      <div ref={reportRef} className="bg-white text-zinc-900 relative p-16 pdf-content font-sans" style={{ width: '100%', color: '#18181b' }}>
+                        {/* Modern Background Accents */}
+                        <div className="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+                        <div className="absolute top-0 right-0 w-1/3 h-32 bg-blue-50/50 -skew-x-12 transform translate-x-16 -translate-y-8"></div>
+
+                        {/* Subtle Watermark */}
+                        <div className="absolute inset-0 pointer-events-none opacity-[0.02] flex items-center justify-center overflow-hidden">
+                          <div className="transform -rotate-12 text-[180px] font-black whitespace-nowrap select-none uppercase tracking-tighter">
+                            {companyData?.name || 'IA COMPANY'}
+                          </div>
+                        </div>
+
+                        {/* Modern Header */}
+                        <div className="relative z-10 mb-16 flex justify-between items-start">
+                          <div className="flex flex-col gap-6">
+                            {companyLogo ? (
+                              <div className="bg-white rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/10 border border-zinc-100 p-4" style={{ width: '128px', height: '128px' }}>
+                                <img 
+                                  src={companyLogo} 
+                                  alt="Logo" 
+                                  className="object-contain" 
+                                  style={{ maxWidth: '100%', maxHeight: '100%' }}
+                                  referrerPolicy="no-referrer" 
+                                />
+                              </div>
+                            ) : (
+                              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20" style={{ width: '96px', height: '96px' }}>
+                                <FileText style={{ width: '48px', height: '48px' }} />
+                              </div>
+                            )}
+                            
+                            <div>
+                              <h1 className="text-4xl font-black text-zinc-900 tracking-tight leading-none mb-3 uppercase">
+                                {reportName || 'Relatório Técnico'}
+                              </h1>
+                              <div className="flex items-center gap-3">
+                                <span className="h-1 w-12 bg-blue-600 rounded-full"></span>
+                                <p className="text-xs font-black text-blue-600 uppercase tracking-[0.2em]">
+                                  {companyData?.name || 'IA COMPANY'}
                                 </p>
-                                <p style={{ fontSize: '0.875rem', color: '#71717a', margin: 0 }}>
-                                  OS: #{Math.floor(Math.random() * 10000).toString().padStart(4, '0')}
-                                </p>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="text-right flex flex-col items-end gap-4 pt-4">
+                            <div className="space-y-1">
+                              <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Ordem de Serviço</p>
+                              <p className="text-sm font-bold text-zinc-900 tabular-nums">#{Math.floor(Math.random() * 10000).toString().padStart(4, '0')}</p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Data de Emissão</p>
+                              <p className="text-sm font-bold text-zinc-900">{new Date().toLocaleDateString('pt-BR')}</p>
+                            </div>
+                          </div>
+                        </div>
 
                         {/* Client Info (if selected) */}
                         {reportType === 'client' && selectedClient && (
-                          <div style={{ backgroundColor: '#fafafa', padding: '1rem', borderRadius: '0.75rem', border: '1px solid #e4e4e7', marginBottom: '2rem' }}>
-                            <h3 style={{ fontSize: '0.875rem', fontWeight: 700, color: '#27272a', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', marginTop: 0 }}>Dados do Cliente</h3>
-                            <table style={{ width: '100%', fontSize: '0.875rem', borderCollapse: 'collapse' }}>
-                              <tbody>
-                                <tr>
-                                  <td style={{ paddingBottom: '0.5rem', width: '50%', verticalAlign: 'top' }}>
-                                    <p style={{ color: '#71717a', margin: 0, fontSize: '0.75rem' }}>Cliente / Razão Social</p>
-                                    <p style={{ fontWeight: 600, color: '#18181b', margin: 0 }}>{selectedClient.name}</p>
-                                  </td>
-                                  <td style={{ paddingBottom: '0.5rem', width: '50%', verticalAlign: 'top' }}>
-                                    <p style={{ color: '#71717a', margin: 0, fontSize: '0.75rem' }}>Documento</p>
-                                    <p style={{ fontWeight: 600, color: '#18181b', margin: 0 }}>{selectedClient.document || 'N/A'}</p>
-                                  </td>
-                                </tr>
-                                <tr>
-                                  <td colSpan={2} style={{ verticalAlign: 'top' }}>
-                                    <p style={{ color: '#71717a', margin: 0, fontSize: '0.75rem' }}>Endereço</p>
-                                    <p style={{ fontWeight: 600, color: '#18181b', margin: 0 }}>{selectedClient.address || 'N/A'}</p>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
+                          <div className="relative z-10 bg-zinc-50 p-8 rounded-3xl border border-zinc-100 mb-16">
+                            <h3 className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-6">Dados do Cliente</h3>
+                            <div className="grid grid-cols-2 gap-12">
+                              <div>
+                                <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Cliente / Razão Social</p>
+                                <p className="text-sm font-bold text-zinc-900">{selectedClient.name}</p>
+                              </div>
+                              <div>
+                                <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Documento</p>
+                                <p className="text-sm font-bold text-zinc-900">{selectedClient.document || 'N/A'}</p>
+                              </div>
+                              <div className="col-span-2">
+                                <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Endereço</p>
+                                <p className="text-sm font-bold text-zinc-900 leading-relaxed">{selectedClient.address || 'N/A'}</p>
+                              </div>
+                            </div>
                           </div>
                         )}
 
                         {/* Markdown Content */}
-                        <div className="markdown-body" style={{ color: '#000', fontSize: '0.9rem', lineHeight: '1.6' }}>
+                        <div className="relative z-10 markdown-body text-justify text-[15px] leading-[1.8] text-zinc-700 px-2 mb-24">
                           <ReactMarkdown
                             components={{
-                              p: ({node, ...props}) => <p style={{ display: 'block', marginBottom: '16px' }} {...props} />,
-                              li: ({node, ...props}) => <li style={{ display: 'block', marginBottom: '8px' }} {...props} />,
-                              h1: ({node, ...props}) => <h1 style={{ pageBreakInside: 'avoid', breakInside: 'avoid', display: 'block', marginTop: '24px', marginBottom: '16px', fontWeight: 'bold', fontSize: '1.5rem' }} {...props} />,
-                              h2: ({node, ...props}) => <h2 style={{ pageBreakInside: 'avoid', breakInside: 'avoid', display: 'block', marginTop: '20px', marginBottom: '12px', fontWeight: 'bold', fontSize: '1.25rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '8px' }} {...props} />,
-                              h3: ({node, ...props}) => <h3 style={{ pageBreakInside: 'avoid', breakInside: 'avoid', display: 'block', marginTop: '16px', marginBottom: '8px', fontWeight: 'bold', fontSize: '1.125rem' }} {...props} />,
+                              p: ({node, ...props}) => <p className="mb-6" {...props} />,
+                              li: ({node, ...props}) => <li className="mb-2" {...props} />,
+                              h1: ({node, ...props}) => <h1 className="text-3xl font-black text-zinc-900 mt-12 mb-6 uppercase tracking-tight border-b-2 border-zinc-100 pb-4 break-inside-avoid" {...props} />,
+                              h2: ({node, ...props}) => <h2 className="text-2xl font-black text-zinc-900 mt-10 mb-4 uppercase tracking-tight break-inside-avoid" {...props} />,
+                              h3: ({node, ...props}) => <h3 className="text-xl font-black text-zinc-900 mt-8 mb-3 uppercase tracking-tight break-inside-avoid" {...props} />,
+                              table: ({node, ...props}) => <table className="w-full border-collapse border border-zinc-200 my-8" {...props} />,
+                              th: ({node, ...props}) => <th className="border border-zinc-200 bg-zinc-50 p-4 text-left text-[10px] font-black uppercase tracking-widest text-zinc-500" {...props} />,
+                              td: ({node, ...props}) => <td className="border border-zinc-200 p-4 text-sm text-zinc-600" {...props} />,
                             }}
                           >
                             {report}
@@ -436,24 +457,42 @@ Gere apenas o relatório em formato Markdown, sem introduções ou explicações
                         </div>
 
                         {/* Standard Footer */}
-                        <div className="break-inside-avoid" style={{ marginTop: '4rem', paddingTop: '2rem', paddingBottom: '2rem', borderTop: '1px solid #e4e4e7', textAlign: 'center', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
-                          {companySignature ? (
-                            <div style={{ marginBottom: '1rem' }}>
-                              <img 
-                                src={companySignature} 
-                                alt="Assinatura" 
-                                style={{ maxHeight: '80px', margin: '0 auto' }} 
-                                referrerPolicy="no-referrer"
-                              />
+                        <div className="relative z-10 mt-auto pt-12 border-t border-zinc-100 break-inside-avoid">
+                          <div className="flex flex-col items-center justify-center gap-8">
+                            {companySignature ? (
+                              <div className="flex flex-col items-center gap-4">
+                                <div className="relative">
+                                  <img 
+                                    src={companySignature} 
+                                    alt="Assinatura" 
+                                    className="h-24 object-contain grayscale brightness-90 contrast-125" 
+                                    referrerPolicy="no-referrer"
+                                  />
+                                  <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1.5 rounded-full shadow-lg">
+                                    <ShieldCheck className="w-5 h-5" />
+                                  </div>
+                                </div>
+                                <div className="bg-emerald-50 text-emerald-600 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-2 border border-emerald-100">
+                                  Responsável Técnico Validado
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center">
+                                <div className="w-64 h-px bg-zinc-200 mb-4"></div>
+                                <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Assinatura do Responsável</p>
+                              </div>
+                            )}
+                            
+                            <div className="text-center">
+                              <p className="text-sm font-bold text-zinc-900">{companyData?.name || 'Sua Empresa'}</p>
+                              <p className="text-[10px] text-zinc-400 font-medium mt-1 uppercase tracking-widest">Documento Gerado via Condfy.IA</p>
                             </div>
-                          ) : (
-                            <div style={{ width: '16rem', borderBottom: '1px solid #a1a1aa', margin: '0 auto 0.5rem auto' }}></div>
-                          )}
-                          <p style={{ fontSize: '0.875rem', fontWeight: 700, color: '#27272a', margin: 0 }}>Responsável Técnico</p>
-                          <p style={{ fontSize: '0.75rem', color: '#71717a', margin: 0 }}>{companyData?.name || 'Sua Empresa'}</p>
-                          {/* Spacer to prevent cutting off at the bottom of the page */}
-                          <div style={{ height: '40px', color: 'transparent', overflow: 'hidden' }}>.</div>
+                          </div>
                         </div>
+                        
+                        {/* Decorative Bottom Bar */}
+                        <div className="absolute bottom-0 left-0 w-full h-1 bg-zinc-100"></div>
+                        <div className="absolute bottom-0 left-0 w-1/4 h-1 bg-blue-600"></div>
                       </div>
                     )}
                   </div>

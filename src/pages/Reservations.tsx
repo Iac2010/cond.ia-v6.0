@@ -207,16 +207,16 @@ export default function Reservations() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-2">Morador *</label>
+              <label className="block text-xs font-black uppercase tracking-widest text-zinc-400 dark:text-white/40 mb-2">Morador *</label>
               <select 
                 required
                 value={formData.clientId}
                 onChange={e => setFormData({...formData, clientId: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-white/30 transition-all text-white"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3 outline-none focus:border-zinc-400 dark:focus:border-white/30 transition-all text-zinc-900 dark:text-white"
               >
-                <option value="" className="bg-zinc-900">Selecione um morador</option>
+                <option value="" className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">Selecione um morador</option>
                 {clients.map(c => (
-                  <option key={c.id} value={c.id} className="bg-zinc-900">
+                  <option key={c.id} value={c.id} className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">
                     {c.name} {c.unit ? `(Apto ${c.unit})` : ''}
                   </option>
                 ))}
@@ -224,59 +224,59 @@ export default function Reservations() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-2">Área Comum *</label>
+              <label className="block text-xs font-black uppercase tracking-widest text-zinc-400 dark:text-white/40 mb-2">Área Comum *</label>
               <select 
                 required
                 value={formData.areaName}
                 onChange={e => setFormData({...formData, areaName: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-white/30 transition-all text-white"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3 outline-none focus:border-zinc-400 dark:focus:border-white/30 transition-all text-zinc-900 dark:text-white"
               >
                 {AREAS.map(area => (
-                  <option key={area} value={area} className="bg-zinc-900">{area}</option>
+                  <option key={area} value={area} className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">{area}</option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-2">Data *</label>
+              <label className="block text-xs font-black uppercase tracking-widest text-zinc-400 dark:text-white/40 mb-2">Data *</label>
               <input 
                 required
                 type="date"
                 value={formData.date}
                 onChange={e => setFormData({...formData, date: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-white/30 transition-all text-white"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3 outline-none focus:border-zinc-400 dark:focus:border-white/30 transition-all text-zinc-900 dark:text-white"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-2">Início *</label>
+                <label className="block text-xs font-black uppercase tracking-widest text-zinc-400 dark:text-white/40 mb-2">Início *</label>
                 <input 
                   required
                   type="time"
                   value={formData.startTime}
                   onChange={e => setFormData({...formData, startTime: e.target.value})}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-white/30 transition-all text-white"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3 outline-none focus:border-zinc-400 dark:focus:border-white/30 transition-all text-zinc-900 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-2">Fim *</label>
+                <label className="block text-xs font-black uppercase tracking-widest text-zinc-400 dark:text-white/40 mb-2">Fim *</label>
                 <input 
                   required
                   type="time"
                   value={formData.endTime}
                   onChange={e => setFormData({...formData, endTime: e.target.value})}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-white/30 transition-all text-white"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3 outline-none focus:border-zinc-400 dark:focus:border-white/30 transition-all text-zinc-900 dark:text-white"
                 />
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-2">Observações</label>
+              <label className="block text-xs font-black uppercase tracking-widest text-zinc-400 dark:text-white/40 mb-2">Observações</label>
               <textarea 
                 value={formData.notes}
                 onChange={e => setFormData({...formData, notes: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none min-h-[100px] resize-none focus:border-white/30 transition-all text-white"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3 outline-none min-h-[100px] resize-none focus:border-zinc-400 dark:focus:border-white/30 transition-all text-zinc-900 dark:text-white"
                 placeholder="Lista de convidados, necessidades especiais, etc."
               />
             </div>
@@ -286,13 +286,13 @@ export default function Reservations() {
             <button 
               type="button"
               onClick={closeModal}
-              className="px-6 py-3 text-white/40 hover:text-white transition-colors font-bold uppercase tracking-widest text-xs"
+              className="px-6 py-3 text-zinc-400 dark:text-white/40 hover:text-zinc-900 dark:hover:text-white transition-colors font-bold uppercase tracking-widest text-xs"
             >
               Cancelar
             </button>
             <button 
               type="submit"
-              className="bg-white text-black px-10 py-3 rounded-xl font-black uppercase tracking-widest text-xs transition-all active:scale-95"
+              className="bg-zinc-900 dark:bg-white text-white dark:text-black px-10 py-3 rounded-xl font-black uppercase tracking-widest text-xs transition-all active:scale-95"
             >
               Confirmar Reserva
             </button>

@@ -8,13 +8,17 @@ interface ShoppingListTemplateProps {
   supplyItems: SupplyItem[];
   client?: Client;
   companyData: CompanyData | null;
+  companyLogo?: string | null;
+  companySignature?: string | null;
 }
 
 export const ShoppingListTemplate: React.FC<ShoppingListTemplateProps> = ({ 
   items, 
   supplyItems, 
   client,
-  companyData 
+  companyData,
+  companyLogo,
+  companySignature
 }) => {
   const date = new Date();
 
@@ -22,11 +26,21 @@ export const ShoppingListTemplate: React.FC<ShoppingListTemplateProps> = ({
     <div className="p-8 bg-white text-slate-900 min-h-[29.7cm] w-[21cm] mx-auto pdf-content" id="shopping-list-pdf">
       {/* Header */}
       <div className="flex justify-between items-start border-b-2 border-slate-200 pb-8 mb-8">
-        <div>
-          <h1 className="text-4xl font-black tracking-tight text-slate-900 mb-2 uppercase">Lista de Compras</h1>
-          <div className="flex items-center gap-2 text-slate-500 font-bold">
-            <Calendar className="w-4 h-4" />
-            <span>Emitido em: {format(date, 'dd/MM/yyyy HH:mm')}</span>
+        <div className="flex items-start gap-6">
+          {companyLogo && (
+            <img 
+              src={companyLogo} 
+              alt="Logo" 
+              className="w-20 h-20 object-contain rounded-2xl bg-slate-50 p-2 border border-slate-100" 
+              referrerPolicy="no-referrer"
+            />
+          )}
+          <div>
+            <h1 className="text-4xl font-black tracking-tight text-slate-900 mb-2 uppercase">Lista de Compras</h1>
+            <div className="flex items-center gap-2 text-slate-500 font-bold">
+              <Calendar className="w-4 h-4" />
+              <span>Emitido em: {format(date, 'dd/MM/yyyy HH:mm')}</span>
+            </div>
           </div>
         </div>
         {companyData && (
@@ -107,9 +121,18 @@ export const ShoppingListTemplate: React.FC<ShoppingListTemplateProps> = ({
       {/* Footer / Notes */}
       <div className="mt-auto pt-12 border-t border-slate-200 break-inside-avoid">
         <div className="grid grid-cols-2 gap-12">
-          <div>
+          <div className="flex flex-col items-center">
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 text-center">Assinatura do Responsável</p>
-            <div className="border-b border-slate-900 h-12 w-full"></div>
+            <div className="border-b border-slate-900 h-12 w-full flex items-center justify-center">
+              {companySignature && (
+                <img 
+                  src={companySignature} 
+                  alt="Assinatura" 
+                  className="max-h-12 object-contain" 
+                  referrerPolicy="no-referrer"
+                />
+              )}
+            </div>
           </div>
           <div>
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 text-center">Data de Recebimento</p>

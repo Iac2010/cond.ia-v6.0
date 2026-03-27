@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useStore } from '../store';
 import { Receipt } from '../types';
-import { Download, Printer, FileText, FileCheck, Calendar, DollarSign, User, Trash2, Search, Share2 } from 'lucide-react';
+import { Download, Printer, FileText, FileCheck, Calendar, DollarSign, User, Trash2, Search, Share2, ShieldCheck } from 'lucide-react';
 import { BackButton } from '../components/BackButton';
 import { safeFormatDate } from '../utils/dateUtils';
 import { generatePdf, sharePdf } from '../utils/pdfGenerator';
@@ -345,92 +345,140 @@ export default function Receipts() {
             {/* Actual Receipt to be printed/saved */}
             <div 
               ref={receiptRef}
-              ref-name="receiptRef"
-              className="bg-white w-full max-w-[800px] mx-auto shadow-2xl p-12 text-gray-900 print:shadow-none rounded-sm pdf-content"
-              style={{ minHeight: '1056px' }} // A4 approximate ratio
+              className="bg-white w-full max-w-[800px] mx-auto shadow-2xl p-16 text-zinc-900 print:shadow-none rounded-sm pdf-content relative overflow-hidden font-sans"
+              style={{ minHeight: '1056px', color: '#18181b' }}
             >
-              {/* Header */}
-              <div className="flex justify-between items-start border-b-2 border-gray-800 pb-8 mb-8 break-inside-avoid">
-                <div className="flex items-center gap-4">
+              {/* Modern Background Accents */}
+              <div className="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+              <div className="absolute top-0 right-0 w-1/3 h-32 bg-blue-50/50 -skew-x-12 transform translate-x-16 -translate-y-8"></div>
+
+              {/* Subtle Watermark */}
+              <div className="absolute inset-0 pointer-events-none opacity-[0.02] flex items-center justify-center overflow-hidden">
+                <div className="transform -rotate-12 text-[180px] font-black whitespace-nowrap select-none uppercase tracking-tighter">
+                  {companyData?.name || 'IA COMPANY'}
+                </div>
+              </div>
+
+              {/* Modern Header */}
+              <div className="relative z-10 mb-16 flex justify-between items-start">
+                <div className="flex flex-col gap-6">
                   {companyLogo ? (
-                    <img src={companyLogo} alt="Logo" className="h-16 w-auto max-w-[200px] object-contain" />
+                    <div className="bg-white rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/10 border border-zinc-100 p-4" style={{ width: '128px', height: '128px' }}>
+                      <img 
+                        src={companyLogo} 
+                        alt="Logo" 
+                        className="object-contain" 
+                        style={{ maxWidth: '100%', maxHeight: '100%' }}
+                        referrerPolicy="no-referrer" 
+                      />
+                    </div>
                   ) : (
-                    <div className="p-3 bg-red-600 rounded-lg">
-                      <FileText className="w-8 h-8 text-white" />
+                    <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20" style={{ width: '96px', height: '96px' }}>
+                      <FileText style={{ width: '48px', height: '48px' }} />
                     </div>
                   )}
+                  
                   <div>
-                    <h2 className="text-2xl font-bold uppercase tracking-wider">Recibo</h2>
-                    <p className="text-gray-500 font-medium">Nº {Math.floor(Math.random() * 10000).toString().padStart(4, '0')}</p>
+                    <h1 className="text-4xl font-black text-zinc-900 tracking-tight leading-none mb-3 uppercase">
+                      Recibo de Pagamento
+                    </h1>
+                    <div className="flex items-center gap-3">
+                      <span className="h-1 w-12 bg-blue-600 rounded-full"></span>
+                      <p className="text-xs font-black text-blue-600 uppercase tracking-[0.2em]">
+                        {companyData?.name || 'IA COMPANY'}
+                      </p>
+                    </div>
                   </div>
                 </div>
-                <div className="text-right text-sm text-gray-600">
-                  {companyData ? (
-                    <>
-                      <p className="font-bold text-gray-900">{companyData.name}</p>
-                      <p>CNPJ/CPF: {companyData.document}</p>
-                      <p>{companyData.phone}</p>
-                      <p>{companyData.email}</p>
-                    </>
-                  ) : (
-                    <p className="italic">Configure os dados da empresa<br/>nas Configurações</p>
-                  )}
+
+                <div className="text-right flex flex-col items-end gap-4 pt-4">
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Número do Recibo</p>
+                    <p className="text-sm font-bold text-zinc-900 tabular-nums">#{Math.floor(Math.random() * 10000).toString().padStart(4, '0')}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Data de Emissão</p>
+                    <p className="text-sm font-bold text-zinc-900">{safeFormatDate(date, { day: '2-digit', month: 'long', year: 'numeric' })}</p>
+                  </div>
                 </div>
               </div>
 
               {/* Value Box */}
-              <div className="flex justify-end mb-8 break-inside-avoid">
-                <div className="text-3xl font-bold text-gray-900 border-2 border-gray-900 p-4 rounded-lg inline-block bg-gray-50">
-                  {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)}
+              <div className="relative z-10 flex justify-end mb-16">
+                <div className="bg-zinc-900 text-white px-8 py-6 rounded-3xl shadow-2xl shadow-zinc-900/20 flex flex-col items-end">
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Valor Total</p>
+                  <p className="text-4xl font-black tracking-tighter">
+                    {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)}
+                  </p>
                 </div>
               </div>
 
               {/* Body */}
-              <div className="space-y-10 text-xl leading-relaxed break-inside-avoid">
-                <p>
-                  Recebi(emos) de <strong className="uppercase border-b border-gray-300 pb-1">{selectedClient?.name || '__________________________________________________'}</strong>, 
-                  {selectedClient?.document ? ` inscrito(a) no CNPJ/CPF sob o nº ${selectedClient.document}, ` : ' '}
-                  a importância de <strong>{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)}</strong>.
-                </p>
+              <div className="relative z-10 space-y-12 text-lg leading-[1.8] text-zinc-700 mb-24">
+                <div className="bg-zinc-50 p-8 rounded-3xl border border-zinc-100">
+                  <p className="mb-8">
+                    Recebemos de <strong className="text-zinc-900 uppercase">{selectedClient?.name || '__________________________________________________'}</strong>, 
+                    {selectedClient?.document ? ` inscrito(a) no CNPJ/CPF sob o nº ${selectedClient.document}, ` : ' '}
+                    a importância de <strong className="text-zinc-900">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)}</strong>.
+                  </p>
 
-                <p>
-                  Referente a: <span className="italic border-b border-gray-200 pb-1 inline-block w-full">{description || '________________________________________________________________________________________________________________________________________________________________'}</span>
-                </p>
-
-                <p className="text-gray-700">
-                  Para maior clareza, firmo(amos) o presente recibo para que produza os seus efeitos legais.
-                </p>
-              </div>
-
-              {/* Footer */}
-              <div className="mt-32 pt-8 text-center break-inside-avoid no-break">
-                <p className="mb-20 text-lg">
-                  _________________, {safeFormatDate(date, { day: '2-digit', month: 'long', year: 'numeric' })}
-                </p>
-                <div className="grid grid-cols-2 gap-16 max-w-3xl mx-auto">
-                  <div className="flex flex-col items-center w-full">
-                    <div className="h-20 flex items-end justify-center w-full relative">
-                      {companySignature && (
-                        <img src={companySignature} alt="Assinatura" className="max-h-full max-w-full object-contain mb-[-10px] relative z-10" referrerPolicy="no-referrer" />
-                      )}
-                    </div>
-                    <div className="border-t-2 border-gray-800 pt-3 w-full">
-                      <p className="font-bold text-lg">Síndico</p>
-                      <p className="text-sm text-gray-500 mt-1">Assinatura</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-center w-full">
-                    <div className="h-20 w-full"></div>
-                    <div className="border-t-2 border-gray-800 pt-3 w-full">
-                      <p className="font-bold text-lg">Cliente</p>
-                      <p className="text-sm text-gray-500 mt-1">Assinatura</p>
-                    </div>
+                  <div className="space-y-2">
+                    <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Referente a</p>
+                    <p className="text-zinc-900 font-bold leading-relaxed italic">
+                      {description || '________________________________________________________________________________________________________________________________________________________________'}
+                    </p>
                   </div>
                 </div>
-                {/* Spacer to prevent cutting off at the bottom of the page */}
-                <div style={{ height: '40px', color: 'transparent', overflow: 'hidden' }}>.</div>
+
+                <p className="text-sm text-zinc-500 text-center italic">
+                  Para maior clareza, firmamos o presente recibo para que produza os seus efeitos legais.
+                </p>
               </div>
 
+              {/* Footer Signatures */}
+              <div className="relative z-10 mt-auto pt-12 border-t border-zinc-100 break-inside-avoid">
+                <div className="grid grid-cols-2 gap-16">
+                  <div className="flex flex-col items-center gap-6">
+                    {companySignature ? (
+                      <div className="flex flex-col items-center gap-4">
+                        <div className="relative">
+                          <img 
+                            src={companySignature} 
+                            alt="Assinatura" 
+                            className="h-20 object-contain grayscale brightness-90 contrast-125" 
+                            referrerPolicy="no-referrer"
+                          />
+                          <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1 rounded-full shadow-lg">
+                            <ShieldCheck className="w-4 h-4" />
+                          </div>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm font-bold text-zinc-900">{companyData?.name || 'Sua Empresa'}</p>
+                          <p className="text-[10px] text-zinc-400 font-black uppercase tracking-widest mt-1">Emissor Validado</p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center w-full">
+                        <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                        <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Assinatura do Emissor</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col items-center justify-end">
+                    <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                    <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Assinatura do Cliente</p>
+                  </div>
+                </div>
+
+                <div className="mt-16 text-center">
+                  <p className="text-[9px] text-zinc-300 font-black uppercase tracking-[0.3em]">Documento Gerado via Condfy.IA</p>
+                </div>
+              </div>
+              
+              {/* Decorative Bottom Bar */}
+              <div className="absolute bottom-0 left-0 w-full h-1 bg-zinc-100"></div>
+              <div className="absolute bottom-0 left-0 w-1/4 h-1 bg-blue-600"></div>
             </div>
           </div>
         </motion.div>
@@ -550,91 +598,142 @@ export default function Receipts() {
         {downloadingReceipt && (
           <div 
             ref={downloadRef}
-            className="bg-white w-[794px] p-12 text-gray-900 border-l-8 border-red-600"
-            style={{ padding: '48px' }}
+            className="bg-white w-[794px] p-16 text-zinc-900 pdf-content relative overflow-hidden font-sans"
+            style={{ padding: '64px', color: '#18181b' }}
           >
-            {/* Header */}
-            <div className="flex justify-between items-start border-b-2 border-gray-800 pb-8 mb-8">
-              <div className="flex items-center gap-4">
+            {/* Modern Background Accents */}
+            <div className="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+            <div className="absolute top-0 right-0 w-1/3 h-32 bg-blue-50/50 -skew-x-12 transform translate-x-16 -translate-y-8"></div>
+
+            {/* Subtle Watermark */}
+            <div className="absolute inset-0 pointer-events-none opacity-[0.02] flex items-center justify-center overflow-hidden">
+              <div className="transform -rotate-12 text-[180px] font-black whitespace-nowrap select-none uppercase tracking-tighter">
+                {companyData?.name || 'IA COMPANY'}
+              </div>
+            </div>
+
+            {/* Modern Header */}
+            <div className="relative z-10 mb-16 flex justify-between items-start">
+              <div className="flex flex-col gap-6">
                 {companyLogo ? (
-                  <img src={companyLogo} alt="Logo" className="h-16 w-auto max-w-[200px] object-contain" />
+                  <div className="bg-white rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/10 border border-zinc-100 p-4" style={{ width: '128px', height: '128px' }}>
+                    <img 
+                      src={companyLogo} 
+                      alt="Logo" 
+                      className="object-contain" 
+                      style={{ maxWidth: '100%', maxHeight: '100%' }}
+                      referrerPolicy="no-referrer" 
+                    />
+                  </div>
                 ) : (
-                  <div className="p-3 bg-red-600 rounded-lg">
-                    <FileText className="w-8 h-8 text-white" />
+                  <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20" style={{ width: '96px', height: '96px' }}>
+                    <FileText style={{ width: '48px', height: '48px' }} />
                   </div>
                 )}
+                
                 <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-wider">Recibo</h2>
-                  <p className="text-gray-500 font-medium">Nº {downloadingReceipt.id.slice(0, 4).toUpperCase()}</p>
+                  <h1 className="text-4xl font-black text-zinc-900 tracking-tight leading-none mb-3 uppercase">
+                    Recibo de Pagamento
+                  </h1>
+                  <div className="flex items-center gap-3">
+                    <span className="h-1 w-12 bg-blue-600 rounded-full"></span>
+                    <p className="text-xs font-black text-blue-600 uppercase tracking-[0.2em]">
+                      {companyData?.name || 'IA COMPANY'}
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="text-right text-sm text-gray-600">
-                {companyData ? (
-                  <>
-                    <p className="font-bold text-gray-900">{companyData.name}</p>
-                    <p>CNPJ/CPF: {companyData.document}</p>
-                    <p>{companyData.phone}</p>
-                    <p>{companyData.email}</p>
-                  </>
-                ) : (
-                  <p className="italic">Dados da empresa não configurados</p>
-                )}
+
+              <div className="text-right flex flex-col items-end gap-4 pt-4">
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Número do Recibo</p>
+                  <p className="text-sm font-bold text-zinc-900 tabular-nums">#{downloadingReceipt.id.slice(0, 4).toUpperCase()}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Data de Emissão</p>
+                  <p className="text-sm font-bold text-zinc-900">{safeFormatDate(downloadingReceipt.date, { day: '2-digit', month: 'long', year: 'numeric' })}</p>
+                </div>
               </div>
             </div>
 
             {/* Value Box */}
-            <div className="flex justify-end mb-8">
-              <div className="text-3xl font-bold text-gray-900 border-2 border-gray-900 p-4 rounded-lg inline-block bg-gray-50">
-                {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(downloadingReceipt.value)}
+            <div className="relative z-10 flex justify-end mb-16">
+              <div className="bg-zinc-900 text-white px-8 py-6 rounded-3xl shadow-2xl shadow-zinc-900/20 flex flex-col items-end">
+                <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">Valor Total</p>
+                <p className="text-4xl font-black tracking-tighter">
+                  {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(downloadingReceipt.value)}
+                </p>
               </div>
             </div>
 
             {/* Body */}
-            <div className="space-y-10 text-xl leading-relaxed">
-              <p>
-                Recebi(emos) de <strong className="uppercase border-b border-gray-300 pb-1">
-                  {clients.find(c => c.id === downloadingReceipt.clientId)?.name || 'Cliente'}
-                </strong>, 
-                {clients.find(c => c.id === downloadingReceipt.clientId)?.document ? ` inscrito(a) no CNPJ/CPF sob o nº ${clients.find(c => c.id === downloadingReceipt.clientId)?.document}, ` : ' '}
-                a importância de <strong>{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(downloadingReceipt.value)}</strong>.
-              </p>
+            <div className="relative z-10 space-y-12 text-lg leading-[1.8] text-zinc-700 mb-24">
+              <div className="bg-zinc-50 p-8 rounded-3xl border border-zinc-100">
+                <p className="mb-8">
+                  Recebemos de <strong className="text-zinc-900 uppercase">
+                    {clients.find(c => c.id === downloadingReceipt.clientId)?.name || 'Cliente'}
+                  </strong>, 
+                  {clients.find(c => c.id === downloadingReceipt.clientId)?.document ? ` inscrito(a) no CNPJ/CPF sob o nº ${clients.find(c => c.id === downloadingReceipt.clientId)?.document}, ` : ' '}
+                  a importância de <strong className="text-zinc-900">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(downloadingReceipt.value)}</strong>.
+                </p>
 
-              <p>
-                Referente a: <span className="italic border-b border-gray-200 pb-1 inline-block w-full">{downloadingReceipt.description}</span>
-              </p>
-
-              <p className="text-gray-700">
-                Para maior clareza, firmo(amos) o presente recibo para que produza os seus efeitos legais.
-              </p>
-            </div>
-
-            {/* Footer */}
-            <div className="mt-32 pt-8 text-center break-inside-avoid no-break">
-              <p className="mb-20 text-lg">
-                _________________, {safeFormatDate(downloadingReceipt.date, { day: '2-digit', month: 'long', year: 'numeric' })}
-              </p>
-              <div className="grid grid-cols-2 gap-16 max-w-3xl mx-auto">
-                <div className="flex flex-col items-center w-full">
-                  <div className="h-20 flex items-end justify-center w-full relative">
-                    {companySignature && (
-                      <img src={companySignature} alt="Assinatura" className="max-h-full max-w-full object-contain mb-[-10px] relative z-10" referrerPolicy="no-referrer" />
-                    )}
-                  </div>
-                  <div className="border-t-2 border-gray-800 pt-3 w-full">
-                    <p className="font-bold text-lg">Síndico</p>
-                    <p className="text-sm text-gray-500 mt-1">Assinatura</p>
-                  </div>
-                </div>
-                <div className="flex flex-col items-center w-full">
-                  <div className="h-20 w-full"></div>
-                  <div className="border-t-2 border-gray-800 pt-3 w-full">
-                    <p className="font-bold text-lg">Cliente</p>
-                    <p className="text-sm text-gray-500 mt-1">Assinatura</p>
-                  </div>
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Referente a</p>
+                  <p className="text-zinc-900 font-bold leading-relaxed italic">
+                    {downloadingReceipt.description}
+                  </p>
                 </div>
               </div>
-              <div style={{ height: '40px', color: 'transparent', overflow: 'hidden' }}>.</div> {/* Bottom Padding for Page Breaks */}
+
+              <p className="text-sm text-zinc-500 text-center italic">
+                Para maior clareza, firmamos o presente recibo para que produza os seus efeitos legais.
+              </p>
             </div>
+
+            {/* Footer Signatures */}
+            <div className="relative z-10 mt-auto pt-12 border-t border-zinc-100 break-inside-avoid">
+              <div className="grid grid-cols-2 gap-16">
+                <div className="flex flex-col items-center gap-6">
+                  {companySignature ? (
+                    <div className="flex flex-col items-center gap-4">
+                      <div className="relative">
+                        <img 
+                          src={companySignature} 
+                          alt="Assinatura" 
+                          className="h-20 object-contain grayscale brightness-90 contrast-125" 
+                          referrerPolicy="no-referrer"
+                        />
+                        <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1 rounded-full shadow-lg">
+                          <ShieldCheck className="w-4 h-4" />
+                        </div>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-sm font-bold text-zinc-900">{companyData?.name || 'Sua Empresa'}</p>
+                        <p className="text-[10px] text-zinc-400 font-black uppercase tracking-widest mt-1">Emissor Validado</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center w-full">
+                      <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                      <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Assinatura do Emissor</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-col items-center justify-end">
+                  <div className="w-full h-px bg-zinc-200 mb-4"></div>
+                  <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Assinatura do Cliente</p>
+                </div>
+              </div>
+
+              <div className="mt-16 text-center">
+                <p className="text-[9px] text-zinc-300 font-black uppercase tracking-[0.3em]">Documento Gerado via Condfy.IA</p>
+              </div>
+            </div>
+            
+            {/* Decorative Bottom Bar */}
+            <div className="absolute bottom-0 left-0 w-full h-1 bg-zinc-100"></div>
+            <div className="absolute bottom-0 left-0 w-1/4 h-1 bg-blue-600"></div>
           </div>
         )}
       </div>

@@ -247,53 +247,52 @@ export default function Products() {
         onClose={() => setIsAdding(false)} 
         title={editingId ? 'Editar Produto' : 'Novo Produto'}
         maxWidth="md"
-        glass
       >
         <form onSubmit={handleSubmit} className="space-y-6 p-2">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Nome do Produto *</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Nome do Produto *</label>
               <input 
                 type="text" 
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Ex: Câmera IP 1080p"
                 required
               />
             </div>
             
             <div>
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Código / SKU</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Código / SKU</label>
               <input 
                 type="text" 
                 value={formData.code}
                 onChange={(e) => setFormData({...formData, code: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Ex: CAM-001"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Unidade de Medida</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Unidade de Medida</label>
               <input 
                 type="text" 
                 value={formData.unit}
                 onChange={(e) => setFormData({...formData, unit: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Ex: UN, KG, M, CX"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Preço de Venda (R$) *</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Preço de Venda (R$) *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 font-bold">R$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-white/30 font-bold">R$</span>
                 <input 
                   type="number" 
                   value={formData.price || ''}
                   onChange={(e) => setFormData({...formData, price: parseFloat(e.target.value) || 0})}
-                  className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl pl-12 pr-4 py-3 outline-none transition-all text-white placeholder:text-white/30"
+                  className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl pl-12 pr-4 py-3 outline-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                   min="0"
                   step="0.01"
                   required
@@ -302,11 +301,11 @@ export default function Products() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-bold uppercase tracking-wider text-white/50 mb-2">Descrição / Detalhes</label>
+              <label className="block text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-white/50 mb-2">Descrição / Detalhes</label>
               <textarea 
                 value={formData.description}
                 onChange={(e) => setFormData({...formData, description: e.target.value})}
-                className="w-full bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none min-h-[100px] resize-none transition-all text-white placeholder:text-white/30"
+                className="w-full bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 focus:border-zinc-400 dark:focus:border-white/30 rounded-xl px-4 py-3 outline-none min-h-[100px] resize-none transition-all text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-white/30"
                 placeholder="Descreva as especificações do produto..."
               />
             </div>
@@ -316,13 +315,13 @@ export default function Products() {
             <button 
               type="button"
               onClick={() => setIsAdding(false)}
-              className="px-6 py-3 text-white/60 hover:text-white transition-colors font-medium"
+              className="px-6 py-3 text-zinc-400 dark:text-white/60 hover:text-zinc-900 dark:hover:text-white transition-colors font-medium"
             >
               Cancelar
             </button>
             <button 
               type="submit"
-              className="bg-white/20 hover:bg-white/30 text-white px-10 py-3 rounded-xl font-bold backdrop-blur-md border border-white/20 transition-all active:scale-95"
+              className="bg-zinc-900 dark:bg-white/20 hover:bg-zinc-800 dark:hover:bg-white/30 text-white px-10 py-3 rounded-xl font-bold backdrop-blur-md border border-zinc-800 dark:border-white/20 transition-all active:scale-95"
             >
               SALVAR PRODUTO
             </button>
@@ -336,16 +335,15 @@ export default function Products() {
         onClose={() => setProductToDelete(null)} 
         title="Confirmar Exclusão"
         maxWidth="sm"
-        glass
       >
         <div className="space-y-6 p-2">
-          <p className="text-xl font-light text-white/70">
+          <p className="text-xl font-light text-zinc-600 dark:text-white/70">
             Tem certeza que deseja excluir este produto? Esta ação não pode ser desfeita.
           </p>
           <div className="flex justify-end gap-3 pt-6">
             <button 
               onClick={() => setProductToDelete(null)}
-              className="px-6 py-3 text-white/60 hover:text-white transition-colors font-medium"
+              className="px-6 py-3 text-zinc-400 dark:text-white/60 hover:text-zinc-900 dark:hover:text-white transition-colors font-medium"
             >
               Cancelar
             </button>

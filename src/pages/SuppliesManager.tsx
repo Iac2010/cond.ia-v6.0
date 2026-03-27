@@ -47,7 +47,9 @@ export default function SuppliesManager() {
     deleteSupplier,
     createQuotation,
     clients,
-    companyData
+    companyData,
+    companyLogo,
+    companySignature
   } = useStore();
 
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
@@ -868,6 +870,8 @@ export default function SuppliesManager() {
           supplyItems={supplyItems}
           client={selectedClient}
           companyData={companyData}
+          companyLogo={companyLogo}
+          companySignature={companySignature}
         />
       </div>
 
@@ -880,6 +884,8 @@ export default function SuppliesManager() {
               supplyItems={supplyItems}
               client={clients.find(c => c.id === supplyItems.find(si => si.id === activeQuotationForPdf.items[0]?.supplyItemId)?.clientId)}
               companyData={companyData}
+              companyLogo={companyLogo}
+              companySignature={companySignature}
             />
           </div>
         </div>

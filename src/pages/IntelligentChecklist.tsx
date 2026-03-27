@@ -714,7 +714,7 @@ export default function IntelligentChecklist() {
             </div>
             <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center overflow-hidden">
               {companyLogo ? (
-                <img src={companyLogo} alt="Logo" className="w-full h-full object-contain p-1" />
+                <img src={companyLogo} alt="Logo" className="w-full h-full object-contain p-1" referrerPolicy="no-referrer" />
               ) : (
                 <Building2 className="w-8 h-8 text-white" />
               )}

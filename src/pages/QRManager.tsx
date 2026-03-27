@@ -26,7 +26,7 @@ export default function QRManager() {
   const navigate = useNavigate();
   const printRef = useRef<HTMLDivElement>(null);
   const bulkPrintRef = useRef<HTMLDivElement>(null);
-  const { clients, updateClient, companyLogo, companyData, tickets } = useStore();
+  const { clients, updateClient, companyLogo, companySignature, companyData, tickets } = useStore();
   const [selectedClientId, setSelectedClientId] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [qrType, setQrType] = useState<'chat' | 'feedback'>('chat');
@@ -597,7 +597,15 @@ export default function QRManager() {
                 <span style={{ color: '#d4d4d8' }} className="text-[8px] font-bold uppercase tracking-widest">Gestão de Manutenção</span>
               </div>
             </div>
-            <div className="text-right">
+            <div className="flex flex-col items-end">
+              {companySignature && (
+                <img 
+                  src={companySignature} 
+                  alt="Assinatura" 
+                  className="h-10 object-contain opacity-40 grayscale mb-1" 
+                  referrerPolicy="no-referrer" 
+                />
+              )}
               <span style={{ color: '#d4d4d8' }} className="text-[9px] font-black uppercase tracking-[0.3em]">Powered by QR Studio</span>
             </div>
           </div>
